@@ -84,8 +84,10 @@ static QVariantMap launch(const QJsonObject &params) {
         game.setStandardInputFile(QProcess::nullDevice());
         game.setStandardOutputFile(QProcess::nullDevice());
         game.setStandardErrorFile(QProcess::nullDevice());
-        if (!game.startDetached())
+        qint64 pid = 0;
+        if (!game.startDetached(&pid))
             return {{"error", QStringLiteral("Oyun başlatılamadı. ") + game.errorString()}};
+        return {{"launched", true}, {"pid", pid}};
     }
     return {{"launched", true}};
 }
